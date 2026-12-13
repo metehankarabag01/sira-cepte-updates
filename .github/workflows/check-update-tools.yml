@@ -1,0 +1,14 @@
+name: Check update tools without publishing
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install -r updates/requirements.txt pytest==9.2.0
+      - run: python3 -m pytest updates -q -p no:cacheprovider
